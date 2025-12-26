@@ -1,0 +1,15 @@
+[build]
+  # Netlify detecta Next.js e provisiona runtime via OpenNext.
+  # Mantemos explícito para evitar detecção incorreta em alguns cenários.
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 requer Node 20.9+ (o projeto também fixa isso em package.json).
+  NODE_VERSION = "20.9.0"
+  # Em geral, o runtime de Functions segue o Node do build.
+  # Mantemos explícito para evitar discrepâncias em sites antigos/pinados.
+  AWS_LAMBDA_JS_RUNTIME = "nodejs20.x"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
